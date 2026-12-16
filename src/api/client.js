@@ -266,7 +266,12 @@ export const api = {
     });
   },
 
+
   getNotificationWsUrl: () => {
+    if (import.meta.env.VITE_WS_URL) {
+      return import.meta.env.VITE_WS_URL;
+    }
+
     const apiBase = getApiBaseUrl();
     if (/^https?:\/\//i.test(apiBase)) {
       return `${apiBase.replace(/^http/i, 'ws')}/notifications/ws`;
@@ -276,6 +281,7 @@ export const api = {
       const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
       return `${proto}//${host}${apiBase}/notifications/ws`;
     }
+
     return 'ws://127.0.0.1:8000/api/notifications/ws';
   },
 
