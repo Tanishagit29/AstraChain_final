@@ -1,5 +1,5 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import { 
   LayoutDashboard, 
   TrendingUp, 
@@ -21,6 +21,10 @@ const navItems = [
 ];
 
 export default function Sidebar() {
+  const location = useLocation();
+  const isProfileTab = location.pathname === '/settings' && location.search.includes('tab=profile');
+  const isSettingsTab = location.pathname === '/settings' && !isProfileTab;
+
   return (
     <>
       {/* Desktop Side Navigation Shell */}
@@ -65,14 +69,28 @@ export default function Sidebar() {
 
         {/* Bottom Utility Links */}
         <div className="mt-auto px-md space-y-xs pt-lg border-t border-outline-variant/30">
-          <button className="w-full flex items-center gap-md px-md py-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 transition-colors rounded-lg text-left">
+          <NavLink
+            to="/settings"
+            className={`w-full flex items-center gap-md px-md py-sm rounded-lg transition-all duration-200 ${
+              isSettingsTab
+                ? 'bg-secondary-container text-on-secondary-container border-l-2 border-primary font-bold shadow-md'
+                : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50'
+            }`}
+          >
             <Settings className="w-5 h-5" />
             <span className="font-label-md text-label-md">Settings</span>
-          </button>
-          <button className="w-full flex items-center gap-md px-md py-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 transition-colors rounded-lg text-left">
+          </NavLink>
+          <NavLink
+            to="/settings?tab=profile"
+            className={`w-full flex items-center gap-md px-md py-sm rounded-lg transition-all duration-200 ${
+              isProfileTab
+                ? 'bg-secondary-container text-on-secondary-container border-l-2 border-primary font-bold shadow-md'
+                : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50'
+            }`}
+          >
             <User className="w-5 h-5" />
             <span className="font-label-md text-label-md">Profile</span>
-          </button>
+          </NavLink>
         </div>
       </aside>
 

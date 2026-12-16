@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import {
   Smartphone, QrCode, Bell, Send, CheckCircle2, Copy, Check,
-  ExternalLink, X, ShieldAlert, Zap, Clock, Sparkles, AlertTriangle,
-  RotateCw, MessageSquare, Radio, Download
+  ExternalLink, X, Zap, Clock, Sparkles,
+  RotateCw, MessageSquare, Radio
 } from 'lucide-react';
 import { api } from '../api/client';
 import { useLiveNotifications } from '../context/NotificationContext';

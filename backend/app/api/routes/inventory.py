@@ -1,5 +1,6 @@
 from typing import List, Optional
 from fastapi import APIRouter, Depends, Query, status
+from pydantic import BaseModel
 from sqlalchemy.orm import Session
 from app.database.session import get_db
 from app.schemas.common import APIResponse
@@ -8,10 +9,16 @@ from app.schemas.inventory import (
     InventoryPaginatedOut, ReorderRecommendationOut
 )
 from app.services.inventory_service import InventoryService
+from app.services.pipeline_state import pipeline_state
 from app.api.deps import get_current_user
 from app.models.all_models import User
 
 router = APIRouter(prefix="/inventory", tags=["Inventory Intelligence"])
+
+
+class InventoryRestockBody(BaseModel):
+    product_id: str
+    quantity: int = 500
 
 
 @router.get("", response_model=APIResponse[InventoryPaginatedOut])
@@ -71,6 +78,23 @@ def get_reorder_recommendations(db: Session = Depends(get_db)):
         success=True,
         message="Reorder recommendations generated successfully.",
         data=recommendations
+    )
+
+
+@router.post("/restock", response_model=APIResponse[dict])
+def restock_inventory_item(payload: InventoryRestockBody, db: Session = Depends(get_db)):
+    qty = payload.quantity or 500
+    pipe_item = pipeline_state.restock_item(payload.product_id, qty)
+    db_item = InventoryService.restock_item(db, payload.product_id, qty)
+    new_stock = pipe_item.get("current_stock") if pipe_item else (db_item.current_stock if db_item else qty)
+    return APIResponse(
+        success=True,
+        message=f"Restocked '{payload.product_id}' with {qty} units.",
+        data={
+            "product_id": payload.product_id,
+            "quantity": qty,
+            "new_stock": new_stock,
+        },
     )
 
 

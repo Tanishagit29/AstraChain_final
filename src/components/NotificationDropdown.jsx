@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { 
   Bell, AlertTriangle, CheckCircle2, RotateCw, CheckCheck, 
-  Zap, Package, ShieldAlert, Sparkles, X, ChevronRight, Info,
-  Clock, Flame, Gift, Volume2, VolumeX, Trash2, Search, Play,
+  Zap, Sparkles, X, Info,
+  Clock, Volume2, VolumeX, Trash2, Search, Play,
   Smartphone, Truck
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';

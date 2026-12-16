@@ -1,12 +1,13 @@
+import os
 import uuid
 import asyncio
 import socket
 import httpx
 from typing import List, Dict, Any, Optional
 from datetime import datetime, timezone
-from fastapi import APIRouter, Depends, Query, status, HTTPException, WebSocket, WebSocketDisconnect
+from fastapi import APIRouter, Depends, WebSocket, WebSocketDisconnect
 from sqlalchemy.orm import Session
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
 from app.database.session import get_db
 from app.models.all_models import Notification, AutomationLog, Inventory, Wastage
@@ -114,7 +115,7 @@ async def dispatch_phone_push(title: str, message: str, alert_type: str, product
     if not topic:
         return
 
-    app_url = f"http://{LOCAL_IP}:5173"
+    app_url = os.getenv("PUBLIC_APP_URL", f"http://{LOCAL_IP}:5173").rstrip("/")
     if "ROUTE" in atype or "ARRIVAL" in atype:
         priority = "high"
         tags = "truck,checkered_flag"
@@ -130,7 +131,7 @@ async def dispatch_phone_push(title: str, message: str, alert_type: str, product
         elif product_id and "WASTAGE" in atype:
             actions.insert(0, f"view, Expiry Monitoring, {app_url}/wastage")
         elif "FESTIVAL" in atype:
-            actions.insert(0, f"view, 1-Click Festival Reorder, {app_url}/demand-forecast?mode=festival")
+            actions.insert(0, f"view, 1-Click Festival Reorder, {app_url}/forecast?mode=festival")
 
     headers = {
         "Title": title,
@@ -1218,6 +1219,13 @@ def mark_all_notifications_read(db: Session = Depends(get_db)) -> Dict[str, Any]
         for dbi in db.query(Inventory).all():
             READ_NOTIF_IDS.add(f"stockout-{dbi.product_code}")
             READ_NOTIF_IDS.add(f"stockout-db-{dbi.product_code}")
+    except Exception:
+        pass
+
+    try:
+        for dw in db.query(Wastage).all():
+            READ_NOTIF_IDS.add(f"wastage-{dw.item_code}")
+            READ_NOTIF_IDS.add(f"wastage-db-{dw.item_code}")
     except Exception:
         pass
 

@@ -5,8 +5,8 @@ import ChartCard from '../components/ChartCard';
 import AIRecommendationCard from '../components/AIRecommendationCard';
 import { api } from '../api/client';
 import { 
-  DollarSign, PackageCheck, AlertTriangle, Trash2, Sparkles, Activity,
-  Database, TrendingUp, UploadCloud
+  DollarSign, PackageCheck, AlertTriangle, Trash2, Sparkles,
+  Database, UploadCloud
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 

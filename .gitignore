@@ -47,3 +47,7 @@ build/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Runtime uploaded datasets
+backend/uploads/*
+!backend/uploads/.gitkeep

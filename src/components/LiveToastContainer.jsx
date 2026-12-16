@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { 
-  AlertTriangle, CheckCircle2, Zap, Clock, Sparkles, X, ChevronRight, RotateCw, Volume2, VolumeX, Truck
+  AlertTriangle, CheckCircle2, Zap, Clock, Sparkles, X, RotateCw, Truck
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useLiveNotifications } from '../context/NotificationContext';

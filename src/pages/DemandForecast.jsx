@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo } from 'react';
+import React, { useEffect, useState } from 'react';
 import PageHeader from '../components/PageHeader';
 import ChartCard from '../components/ChartCard';
 import KPICard from '../components/KPICard';
@@ -6,7 +6,7 @@ import { api } from '../api/client';
 import {
   TrendingUp, Cpu, Target, BarChart3, Database, UploadCloud,
   PartyPopper, CalendarDays, Sparkles, AlertTriangle, ShieldCheck, Flame, Zap,
-  SlidersHorizontal, CheckCircle2, Layers, Sparkle, ArrowRight, RotateCw
+  SlidersHorizontal, CheckCircle2, Layers, ArrowRight, RotateCw
 } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useLiveNotifications } from '../context/NotificationContext';

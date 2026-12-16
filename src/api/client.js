@@ -1,6 +1,8 @@
 // Backend URL helper. Dynamically supports localhost, local network IP (e.g. 192.168.x.x for mobile phones), and VITE_API_URL.
 export function getApiBaseUrl() {
-  if (import.meta.env.VITE_API_URL) return import.meta.env.VITE_API_URL;
+  if (import.meta.env.VITE_API_URL) {
+    return import.meta.env.VITE_API_URL.replace(/\/+$/, '');
+  }
   if (typeof window !== 'undefined' && window.location) {
     const host = window.location.hostname;
     const proto = window.location.protocol || 'http:';
@@ -265,10 +267,14 @@ export const api = {
   },
 
   getNotificationWsUrl: () => {
+    const apiBase = getApiBaseUrl();
+    if (/^https?:\/\//i.test(apiBase)) {
+      return `${apiBase.replace(/^http/i, 'ws')}/notifications/ws`;
+    }
     if (typeof window !== 'undefined' && window.location) {
-      const host = window.location.hostname;
+      const host = window.location.host;
       const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-      return `${proto}//${host}:8000/api/notifications/ws`;
+      return `${proto}//${host}${apiBase}/notifications/ws`;
     }
     return 'ws://127.0.0.1:8000/api/notifications/ws';
   },

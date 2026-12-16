@@ -4,17 +4,20 @@ import Sidebar from './components/Sidebar';
 import Navbar from './components/Navbar';
 import LiveToastContainer from './components/LiveToastContainer';
 import { NotificationProvider } from './context/NotificationContext';
+import { ProfileProvider } from './context/ProfileContext';
 
 import Dashboard from './pages/Dashboard';
 import DataIntelligenceAgent from './pages/DataIntelligenceAgent';
 import DemandForecast from './pages/DemandForecast';
 import InventoryIntelligence from './pages/InventoryIntelligence';
 import WastageManagement from './pages/WastageManagement';
+import Settings from './pages/Settings';
 import RouteOptimization from './pages/RouteOptimization';
 
 export default function App() {
   return (
-    <NotificationProvider>
+    <ProfileProvider>
+      <NotificationProvider>
       <div className="min-h-screen bg-[var(--bg-main,#0B1120)] text-[var(--text-main,#dee3e8)] flex flex-col font-sans transition-colors duration-200">
         {/* Floating Live Real-Time Toast Notifications */}
         <LiveToastContainer />
@@ -37,11 +40,13 @@ export default function App() {
               <Route path="/inventory" element={<InventoryIntelligence />} />
               <Route path="/routes" element={<RouteOptimization />} />
               <Route path="/wastage" element={<WastageManagement />} />
+              <Route path="/settings" element={<Settings />} />
               <Route path="*" element={<Navigate to="/dashboard" replace />} />
             </Routes>
           </main>
         </div>
       </div>
-    </NotificationProvider>
+      </NotificationProvider>
+    </ProfileProvider>
   );
 }

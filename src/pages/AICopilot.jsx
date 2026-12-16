@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import PageHeader from '../components/PageHeader';
 import { api } from '../api/client';
-import { Bot, Send, Sparkles, User, Cpu, ArrowRight } from 'lucide-react';
+import { Bot, Send, Sparkles, User, ArrowRight } from 'lucide-react';
 
 export default function AICopilot() {
   const [messages, setMessages] = useState([

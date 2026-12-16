@@ -1,9 +1,11 @@
 import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
 import { api } from '../api/client';
+import { useProfile } from './ProfileContext';
 
 const NotificationContext = createContext(null);
 
 export function NotificationProvider({ children }) {
+  const { activeProfile } = useProfile();
   const [notifications, setNotifications] = useState([]);
   const [counts, setCounts] = useState({
     unread_count: 0,
@@ -326,7 +328,7 @@ export function NotificationProvider({ children }) {
         const liveNotif = res.notification || {
           id: `restock-${Date.now()}`,
           title: `Restocked: ${res.product_name || item.product_name || item.product_id}`,
-          message: `Manager Daksh Mehta replenished +${qty.toLocaleString()} units. Warehouse balance updated to ${(res.new_stock || (item.current_stock || 0) + qty).toLocaleString()} units. Status: Optimal Stock.`,
+          message: `Manager ${activeProfile?.name || 'Operations Lead'} replenished +${qty.toLocaleString()} units. Warehouse balance updated to ${(res.new_stock || (item.current_stock || 0) + qty).toLocaleString()} units. Status: Optimal Stock.`,
           type: 'RESTOCKED',
           severity: 'SUCCESS',
           product_id: item.product_id,

@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { Search, Radio, HelpCircle, Smartphone } from 'lucide-react';
+import { Search, Smartphone } from 'lucide-react';
 import NotificationDropdown from './NotificationDropdown';
 import ThemeToggle from './ThemeToggle';
 import PhoneIntegrationModal from './PhoneIntegrationModal';
+import ProfileDropdown from './ProfileDropdown';
 
 export default function Navbar() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -42,27 +43,10 @@ export default function Navbar() {
         {/* Dark/Light Mode Theme Toggle (Symbol Only) */}
         <ThemeToggle showLabel={false} />
 
-        <button className="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all">
-          <Radio className="w-5 h-5 text-primary" />
-        </button>
-
-        <button className="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all">
-          <HelpCircle className="w-5 h-5" />
-        </button>
-
         <div className="h-8 w-px bg-outline-variant mx-xs hidden sm:block" />
 
-        <div className="flex items-center gap-sm">
-          <div className="text-right hidden sm:block">
-            <p className="font-body-md text-body-md font-bold text-on-surface">Daksh Mehta</p>
-            <p className="font-label-sm text-label-sm text-on-surface-variant">Operations Lead</p>
-          </div>
-          <img
-            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"
-            alt="Daksh Mehta Profile"
-            className="w-10 h-10 rounded-full border border-primary-container object-cover"
-          />
-        </div>
+        {/* Dynamic Manager Profile Switcher & Editor */}
+        <ProfileDropdown />
       </div>
 
       {/* Phone & Mobile Integration Modal */}

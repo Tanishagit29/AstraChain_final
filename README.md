@@ -221,3 +221,4 @@ Builds optimized production assets to `/dist` using Vite.
 ## 📄 License
 
 This project is licensed under the [MIT License](LICENSE).
+

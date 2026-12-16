@@ -1,5 +1,4 @@
 import React from 'react';
-import { Calendar, Zap, Download, Sparkles } from 'lucide-react';
 
 export default function PageHeader({ title, subtitle, actions }) {
   return (

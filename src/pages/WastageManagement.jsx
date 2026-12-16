@@ -4,13 +4,13 @@ import KPICard from '../components/KPICard';
 import StatusBadge from '../components/StatusBadge';
 import { api } from '../api/client';
 import {
-  Trash2, DollarSign, Tag, Zap, AlertTriangle, UploadCloud, Database, ShieldAlert,
-  BarChart3, CheckCircle2, Flame, Search, ArrowRight, Plus, X, Sparkles, Clock, Package
+  Trash2, Tag, Zap, AlertTriangle, UploadCloud, Database, ShieldAlert,
+  BarChart3, CheckCircle2, Flame, Search, Plus, X, Sparkles, Clock
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useLiveNotifications } from '../context/NotificationContext';
 import {
-  ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Legend, CartesianGrid, Cell
+  ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, Cell
 } from 'recharts';
 
 const SAMPLE_NEAR_EXPIRY_ITEMS = [
